@@ -16,5 +16,8 @@
     const div = document.createElement('div');
     div.classList = 'square';
     container.appendChild(div);
+    div.addEventListener('mouseover',() => {
+      div.style.backgroundColor = 'yellow';
+    })
   }
 </script>
