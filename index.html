@@ -7,6 +7,7 @@
   <title>Document</title>
 </head>
 <body>
+  <button class="size" onclick="newGrid()">Size</button>
   <div class="container"></div>
 </body>
 </html>
@@ -19,5 +20,31 @@
     div.addEventListener('mouseover',() => {
       div.style.backgroundColor = 'yellow';
     })
+  }
+  const sizeButton = document.querySelector('.size');
+  function newGrid(){
+    const newSize = +(prompt('Put a new size:'));
+    if(newSize <= 0 || newSize > 100){
+      alert('Introduce a valid number under 100');
+    }
+    clearGrid();
+    createGrid(newSize);
+    
+  }
+
+  function clearGrid(){
+    container.replaceChildren();
+  }
+
+  function createGrid(size){
+    for (let i = 0; i < size*size; i++) {
+      const div = document.createElement('div');
+      div.classList = 'square';
+      container.appendChild(div);
+      div.addEventListener('mouseover',() => {
+        div.style.backgroundColor = 'yellow';
+      })
+      div.style.flexBasis = `calc((100% - ${(size - 1) * 1}px) / ${size})`;
+  }
   }
 </script>
