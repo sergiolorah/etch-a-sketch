@@ -18,7 +18,10 @@
     div.classList = 'square';
     container.appendChild(div);
     div.addEventListener('mouseover',() => {
-      div.style.backgroundColor = 'yellow';
+        let opacity = parseFloat(div.style.opacity) || 0;      
+        const randomizeColor = randomColor();     
+        div.style.backgroundColor = randomizeColor;
+        div.style.opacity = opacity + 0.1;
     })
   }
   const sizeButton = document.querySelector('.size');
@@ -42,9 +45,19 @@
       div.classList = 'square';
       container.appendChild(div);
       div.addEventListener('mouseover',() => {
-        div.style.backgroundColor = 'yellow';
+        let opacity = parseFloat(div.style.opacity) || 0;      
+        const randomizeColor = randomColor();     
+        div.style.backgroundColor = randomizeColor;
+        div.style.opacity = opacity + 0.1;
       })
       div.style.flexBasis = `calc((100% - ${(size - 1) * 1}px) / ${size})`;
   }
+  }
+
+  function randomColor(){
+    const red = Math.random() * 256;
+    const blue = Math.random() * 256;
+    const green = Math.random() * 256;
+    return `rgb(${red},${green},${blue})`;
   }
 </script>
